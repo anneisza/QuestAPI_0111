@@ -7,6 +7,11 @@ import com.example.praktikum8.modeldata.DataSiswa
 import com.example.praktikum8.repositori.RepositoryDataSiswa
 import com.example.praktikum8.uicontroller.route.DestinasiDetail
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
+import okio.IOException
+import android.net.http.HttpException
 
 sealed interface  StatusUIDetail {
     data class  Success(val statussiswa: DataSiswa) : StatusUIDetail
@@ -24,5 +29,20 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
 
     init {
         getStatusSiswa()
+    }
+
+    fun getStatusSiswa(){
+        viewModelScope.launch {
+            statusUIDetail = StatusUIDetail.Loading
+            statusUIDetail = try {
+                StatusUIDetail.Success(statussiswa = repositoryDataSiswa.getStatusSiswa(idSiswa))
+            }
+            catch (e: IOException){
+                StatusUIDetail.Error
+            }
+            catch (e: HttpException){
+                StatusUIDetail.Error
+            }
+        }
     }
 }
