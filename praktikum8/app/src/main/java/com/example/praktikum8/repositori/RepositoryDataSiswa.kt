@@ -9,6 +9,8 @@ interface RepositoryDataSiswa {
     suspend fun postDataSiswa(dataSiswa: DataSiswa): Response<Void>
 
     suspend fun getStatusSiswa(id:Int) : DataSiswa
+
+    suspend fun  editStatusSiswa(id:Int, dataSiswa: DataSiswa): retrofit2.Response<Void>
 }
 
 class JaringanRepositoryDataSiswa(
