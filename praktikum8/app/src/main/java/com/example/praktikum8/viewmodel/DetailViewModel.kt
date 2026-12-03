@@ -11,7 +11,10 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 import okio.IOException
-import android.net.http.HttpException
+import android.annotation.SuppressLint
+import retrofit2.HttpException
+import retrofit2.Response
+
 
 sealed interface  StatusUIDetail {
     data class  Success(val statussiswa: DataSiswa) : StatusUIDetail
@@ -22,7 +25,7 @@ sealed interface  StatusUIDetail {
 class DetailViewModel(savedStateHandle: SavedStateHandle, private val repositoryDataSiswa: RepositoryDataSiswa):
     ViewModel(){
 
-    private val idSiswa: Int = checkNotNull(savedStateHandle(DestinasiDetail.itemIdArg))
+    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
 
     var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
         private set
@@ -43,6 +46,17 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
             catch (e: HttpException){
                 StatusUIDetail.Error
             }
+        }
+    }
+
+    @SuppressLint("SuspiciousIndentation")
+    suspend fun  hapusStatusSiswa() {
+        val resp: Response<Void> = repositoryDataSiswa.hapusStatusSiswa(idSiswa)
+
+        if (resp.isSuccessful){
+            println("Sukses hapus Data: ${(resp.message())}")
+        }else{
+            println("Gagal Hapus Data : ${resp.errorBody()}")
         }
     }
 }
