@@ -22,5 +22,5 @@ interface ServiceApiSiswa {
     suspend fun editStatusSiswa(@Query ("id") id: Int, @Body dataSiswa: DataSiswa):retrofit2.Response<Void>
 
     @DELETE("deleteTM.php/{id")
-    suspend fun hapusStatusSiswa(@Query("id") id : Int):retrofit2.Response<Int>
+    suspend fun hapusStatusSiswa(@Query("id") id : Int):retrofit2.Response<Void>
 }
