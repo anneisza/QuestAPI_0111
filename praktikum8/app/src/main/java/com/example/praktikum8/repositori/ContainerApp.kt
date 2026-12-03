@@ -15,13 +15,14 @@ interface ContainerApp {
 
 class DefaultContainerApp : ContainerApp {
 //    private val baseurl = "http://10.0.2.2/umyTI/"
-    private val baseurl = "http://10.36.9.115/umyTI/api-php/"
-//    val logging = HttpLoggingInterceptor().apply {
-//        level = HttpLoggingInterceptor.Level.BODY
-//    }
-//    val klien = OkHttpClient.Builder()
-//        .addInterceptor(logging)
-//        .build()
+//    private val baseurl = "http://10.36.9.115/umyTI/api-php/"
+private val baseurl = "http://10.90.241.85/umyTI/api-php/"
+    val logging = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
+    val klien = OkHttpClient.Builder()
+        .addInterceptor(logging)
+        .build()
 
     private val retrofit: Retrofit = Retrofit.Builder()
         .baseUrl(baseurl)
@@ -32,7 +33,7 @@ class DefaultContainerApp : ContainerApp {
                 isLenient = true
             }.asConverterFactory("application/json".toMediaType())
         )
-//        .client(klien)
+        .client(klien)
         .build()
 
     private val retrofitService: ServiceApiSiswa by lazy {
